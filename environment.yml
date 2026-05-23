@@ -1,0 +1,55 @@
+# Conda environment for the real XFEL pipeline.
+# Based on cctbx-production/psana_environment.yml with additions for
+# Kafka, MySQL connector, and testing tools.
+#
+# Create:  conda env create -f environment.yml
+# Activate: conda activate xfel-pipeline
+# Fetch test data: dials.data fetch centroid_test_data
+
+name: xfel-pipeline
+
+channels:
+  - lcls-i          # psana, dials pre-built for LCLS
+  - cctbx           # cctbx, dials, dxtbx
+  - conda-forge
+  - defaults
+
+dependencies:
+  # ── LCLS data access ─────────────────────────────────────────────────
+  - psana-conda >= 2.0.9
+
+  # ── Crystallography pipeline ─────────────────────────────────────────
+  - dials            # spotfinding, indexing, refinement, integration
+  - dxtbx            # detector/beam/crystal geometry (part of dials)
+  - cctbx            # cctbx.xfel utilities
+
+  # ── MPI ──────────────────────────────────────────────────────────────
+  - mpi4py >= 3.1    # real MPI — requires system MPI (OpenMPI or MPICH)
+
+  # ── Database ─────────────────────────────────────────────────────────
+  - mysql-connector-python   # MySQL backend
+  - sqlite                   # SQLite (always available)
+
+  # ── Data mover ───────────────────────────────────────────────────────
+  - pip:
+    - kafka-python >= 2.0    # Kafka consumer
+    - dials-data             # DIALS test datasets (CBF, HDF5 images)
+
+  # ── Testing ──────────────────────────────────────────────────────────
+  - pytest
+  - pytest-xdist
+
+  # ── From psana_environment.yml (cctbx-production) ───────────────────
+  - biopython
+  - ipython
+  - pillow
+  - reportlab
+  - psutil
+  - tqdm
+  - scikit-learn
+  - eigen
+  - jinja2
+  - msgpack-python
+
+  # NOTE: C/C++ compilers intentionally excluded (matches psana_environment.yml)
+  # to avoid conflicts with NERSC system compilers.

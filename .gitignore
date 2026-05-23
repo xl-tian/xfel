@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+*.db
+results/
+db_dump/
+secrets/mysql_password
+secrets/mysql_password_root
